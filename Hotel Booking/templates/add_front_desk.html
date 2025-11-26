@@ -1,0 +1,78 @@
+{% include 'auth_head.html' %}
+<script>
+    function validate(){
+        let password = document.getElementById("password").value
+        let confirm_password = document.getElementById("confirm_password").value
+        if(password!=confirm_password) {
+            alert("Password Should Match With the Confirm Password")
+            return false
+        }
+        return true
+    }
+</script>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-3 mt-3">
+                <form action="/add_front_desk1" method="post" enctype="multipart/form-data" onsubmit="return validate()">
+                    <div class="text-center h3">Add Front Desk</div>
+                    <div class="mt-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" name="name" id="name" placeholder="Enter Name" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" name="email" id="email" placeholder="Enter Email" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="number" name="phone" id="phone" placeholder="Enter Phone Number" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" name="password" id="password" placeholder="Enter Password" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea id="address" name="address" class="form-control" minlength="4" maxlength="10" placeholder="Enter Address" required></textarea>
+                    </div>
+                    <div class="mt-3">
+                        <label for="profile_pic" class="form-label">Profile Pic</label>
+                        <input type="file" name="profile_pic" id="profile_pic" class="form-control" required>
+                    </div>
+                    <div class="mt-3">
+                        <input type="submit" value="Add" class="btn btn-primary w-100">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-8 mt-4">
+<!--            <div class="card p-3 mt-3">-->
+            <div class="text-center text-white h5">Front Desk Details</div>
+                <table class="table table-bordered mt-4" >
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Profile Pic</th>
+                    </tr>
+                    {% for front_desk in front_desks : %}
+                          <tr>
+                              <td>{{front_desk['name']}}</td>
+                              <td>{{front_desk['email']}}</td>
+                              <td>{{front_desk['phone']}}</td>
+                              <td>{{front_desk['address']}}</td>
+                              <!--<td><img src="/static/profile/{{front_desk['profile_pic']}}/"</td>-->
+                              <td><a href="../static/profile/{{front_desk['profile_pic']}}/">View Picture</a></td>
+                          </tr>
+                    {% endfor %}
+                </table>
+<!--            </div>-->
+        </div>
+    </div>
+</div>

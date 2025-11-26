@@ -1,0 +1,91 @@
+{% include 'links.html' %}
+{% if session['role'] == 'admin'%}
+<nav class="navbar navbar-expand-sm bg-dark">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="admin_home">AdminHome</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="add_front_desk">FrontDesk</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link text-white" href="add_room_types">RoomTypes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="add_rooms">Rooms</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="view_bookings">Bookings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="admin_logout">Logout</a>
+          </li>
+        </ul>
+  </div>
+</nav>
+{% endif %}
+{% if session['role'] == 'customer'%}
+<nav class="navbar navbar-expand-sm bg-dark">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="customer_home">CustomerHome</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="book_rooms">BookRooms</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="view_bookings">Bookings</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link text-white" href="customer_logout">Logout</a>
+            </li>
+        </ul>
+  </div>
+</nav>
+{% endif %}
+{% if session['role'] == 'front_desk'%}
+<nav class="navbar navbar-expand-sm bg-dark">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="front_desk_home">FrontDeskHome</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="change_password">Change Password</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="add_rooms">Rooms</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="view_bookings">Bookings</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link text-white" href="front_desk_logout">Logout</a>
+          </li>
+        </ul>
+  </div>
+</nav>
+{% endif %}
+<style>
+body{
+    background: url(https://www.hotellinksolutions.com/images/blog/cac-nguon-booking-khach-san.jpg);
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+    background-repeat: no-repeat;
+    }
+
+@media(max-width: 991px){
+  .sidebar{
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  }
+}
+
+.nav-item:hover{
+    background-color: #5c0867;
+     border-radius: 30px;
+}
+</style>

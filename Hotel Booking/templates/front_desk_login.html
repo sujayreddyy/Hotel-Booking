@@ -1,0 +1,25 @@
+{% include 'head.html' %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8"></div>
+        <div class="col-md-4">
+            <div class="card p-3 mt-4">
+                <form action="/front_desk_login_action" method="post">
+                    <div class="text-center h3">Front Desk</div>
+                    <div class="mt-4">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" name="email" id="email" placeholder="Enter Email" class="form-control" required>
+                    </div>
+                    <div class="mt-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" name="password" id="password" placeholder="Enter Password" class="form-control" required>
+                    </div>
+                    <div class="mt-4">
+                        <input type="submit" value="Login" class="btn btn-primary w-100">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,140 @@
+{% include 'auth_head.html' %}
+{% if session['role'] != 'customer' %}
+<div class="container" xmlns="http://www.w3.org/1999/html">
+    <div class="row mt-3">
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <form action="view_bookings">
+                <input type="date" name="booking_date" class="form-control" value="{{booking_date}}" onchange="this.form.submit()">
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+<div class="container">
+    {% for booking in  bookings%}
+    {% set customer = get_customer_by_customer_id(booking['customer_id'])%}
+    {% set room = get_rooms_by_rooms_id(booking['rooms_id'])%}
+    {% set room_type = get_room_type_by_room_type_id(room['room_type_id']) %}
+    {% set payments = get_payment_by_booking_id(booking['_id'])%}
+    {% set rating=get_rating_by_booking_id(booking['_id'])%}
+      <div class="card p-3 mt-2">
+          <div class="row">
+              <div class="col-md-3 mt-3">
+                  <div class="text-center h4">Booking Details</div>
+                  <div class="mt-1"><strong>Check-In:</strong>{{booking['check_in']}}</div>
+                  <div class="mt-1"><strong>Check-Out:</strong>{{booking['check_out']}}</div>
+                  <div class="mt-1"><strong>Number of Days:</strong>{{booking['no_of_days']}}</div>
+                  <div class="mt-1"><strong>Date of Booking:</strong>{{booking['date']}}</div>
+                  <div class="mt-1"><strong>Total Amount:</strong>${{booking['amount']}}</div>
+                  <div class="mt-1"><strong>Status:</strong>{{booking['status']}}</div>
+                  <form action="front_desk_view_bookings">
+                      <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+                      {% if session['role'] != 'customer' %}
+                              {% if booking['status'] == 'booked' %}
+                                <div class="mt-3">
+                                    <input type="submit" value="Check-In" class="btn btn-primary w-100">
+                                </div>
+                              {% endif %}
+                      {% endif %}
+                  </form>
+                  <form action="front_desk_view_bookings1">
+                      <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+                      {% if session['role'] != 'customer' %}
+                        {% if booking['status'] == 'Checked In'%}
+                      <div class="row">
+                          <div class="col-md-6">
+                              <label>Extra Charges</label>
+                              <input type="number" name="extra_charges" class="form-control" placeholder="Enter Extra Charges" value="0" required>
+                          </div>
+                          <div class="col-md-6">
+                              <div class="mt-4">
+                              <input type="submit" value="Check-Out" class="btn btn-primary w-100">
+                          </div>
+                          </div>
+                      </div>
+
+                       {% endif %}
+                      {%endif%}
+                  </form>
+                  {% set is_reviewed = is_reviewed_for_booking_id(booking['_id']) %}
+                  {% if not is_reviewed: %}
+                  {% if session['role'] == 'customer' %}
+                    {% if booking['status'] == 'Checked Out'%}
+                      <form action="give_review_rating">
+                          <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+                          <div class="mt-3">
+                              <input type="submit" value="Review and Rating" class="btn btn-primary w-100">
+                          </div>
+                      </form>
+                    {% endif %}
+                  {% endif %}
+                  {% endif %}
+              </div>
+              <div class="col-md-3 mt-3">
+                  <form action="view_bookings">
+                      <div class="text-center h4">Room Details</div>
+                      <div class="mt-1"><strong>Room Type:</strong>{{room_type['room_type_name']}}</div>
+                      <div class="mt-1"><strong>Room No:</strong>{{room['room_number']}}</div>
+                      <div class="mt-1"><strong>Amount per Day:</strong>${{room['amount']}}</div>
+                      <div class="mt-1">
+                          <input type="hidden" name="booking_id" value="{{booking['booking_id']}}">
+                      </div>
+                        {% if rating!=None and rating != 0 %}
+                        <div class="mt-2">Rating:<a href="view_reviews?rooms_id={{room['_id']}}">{{rating}}</a></div>
+                        {% endif %}
+                        {% if rating==None or rating==0 %}
+                        <div class="mt-2"><strong>Rating:</strong> No Ratings</div>
+                        {% endif %}
+                  </form>
+              </div>
+              <div class="col-md-3 mt-3">
+                  <div class="text-center h4">Customer Details</div>
+                  <div class="mt-1"><strong>Name:</strong>{{customer['name']}}</div>
+                  <div class="mt-1"><strong>Email:</strong>{{customer['email']}}</div>
+                  <div class="mt-1"><strong>Phone:</strong>{{customer['phone']}}</div>
+                  <div class="mt-1"><strong>Address:</strong>{{customer['address']}}</div>
+              </div>
+              <div class="col-md-3 mt-3">
+                  <div style="height:250px;overflow:auto">
+                  {% for payment in payments: %}
+                      <div class="mt-1"><strong>Card Type:</strong>{{payment['card_type']}}</div>
+                      <div class="mt-1"><strong>Card Number:</strong>{{payment['card_number']}}</div>
+                      <div class="mt-1"><strong>Card Holder Name:</strong>{{payment['card_holder_name']}}</div>
+                      <div class="mt-1"><strong>Expiry Date:</strong>{{payment['expiry_date']}}</div>
+                      <div class="mt-1"><strong>Date:</strong>{{payment['date']}}</div>
+                      <div class="mt-1"><strong>Amount:</strong>{{payment['amount']}}</div>
+                      {% if 'payment_type' in payment %}
+                        <div class="mt-1"><strong>Paid for : </strong>{{payment['payment_type']}}</div>
+                      {% endif %}
+                      <div class="mt-1"><strong>Status:</strong>{{payment['status']}}</div>
+                      <hr>
+                  {% endfor %}
+                  </div>
+
+                  <form action="up_view_bookings">
+                      <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+                      {% if session['role'] == 'customer'%}
+                          {% if booking['status'] == 'booked'%}
+                            <div class="mt-3">
+                                <input type="submit" value="Cancel" class="btn btn-danger w-100">
+                            </div>
+                          {% endif %}
+                      {% endif %}
+                  </form>
+                  <form action="up_view_bookings2">
+                      <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+                      {% if session['role'] == 'customer'%}
+                          {% if booking['status'] == 'booked'%}
+                            <div class="mt-3">
+                                <input type="submit" value="Reschedule" class="btn btn-info w-100">
+                            </div>
+                          {% endif %}
+                      {% endif %}
+                  </form>
+              </div>
+          </div>
+      </div>
+    {% endfor%}
+</div>

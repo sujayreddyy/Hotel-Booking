@@ -1,0 +1,18 @@
+{% include 'auth_head.html' %}
+<div class="container">
+    {% for review_rating in review_ratings%}
+    {% set customer = get_customer_by_customer_id(review_rating['customer_id'])%}
+            <div class="card p-2 mt-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class=""><strong>Rating:</strong> {{review_rating['rating']}}</div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class=""><strong>Reviewed By:</strong> {{customer['name']}}</div>
+                        <div class=""><strong>Date:</strong> {{review_rating['date']}}</div>
+                    </div>
+                </div>
+                <div class="mt-3"><strong>Review:</strong> {{review_rating['review']}}</div>
+            </div>
+    {% endfor %}
+</div>

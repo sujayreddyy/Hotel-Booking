@@ -1,0 +1,33 @@
+{% include 'auth_head.html' %}
+<div class="container">
+    <form action="give_review_rating1" method="post">
+        <input type="hidden" name="booking_id" value="{{booking_id}}">
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4">
+                <div class="card p-3 mt-3">
+                    <div>
+                        <label for="rating">Rating</label>
+                        <select name="rating" id="rating" class="form-control" required>
+                            <option value="">select rating</option>
+                            <option value="5">5</option>
+                            <option value="4">4</option>
+                            <option value="3">3</option>
+                            <option value="2">2</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label for="review">Review</label>
+                        <textarea name="review" id="review" minlength="4" maxlength="10" class="form-control" placeholder="Give Review"></textarea>
+                    </div>
+                    <div class="mt-3">
+                        <input type="submit" value="Submit" class="btn btn-primary w-100">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4"></div>
+        </div>
+    </form>
+
+</div>
